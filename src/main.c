@@ -8,6 +8,7 @@ int main(void) {
     int choice;
     ensure_data_directories();
     load_users();
+    next_email_id = find_max_email_id() + 1;
 
     printf("====================================\n");
     printf("   INLOOK EMAIL CLIENT-SERVER POC\n");
