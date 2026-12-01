@@ -50,6 +50,7 @@ int dequeue(EmailQueue *q, Email *email);
 void free_mail_list(MailNode *head);
 MailNode *load_mail_list(const char *username, const char *kind);
 int append_email(const char *username, const char *kind, const Email *email);
+int find_max_email_id(void);
 void display_email(const Email *e);
 void display_mailbox(const char *username, const char *kind);
 int add_recipient_list(const char *list, char recipients[][EMAIL_LEN], int max_recipients);
