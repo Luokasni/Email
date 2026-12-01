@@ -47,6 +47,43 @@ int append_email(const char *username, const char *kind, const Email *email) {
     fclose(fp);
     return 1;
 }
+int find_max_email_id(void)
+{
+    int max_id = 0;
+    int i;
+    MailNode *head, *p;
+
+    for (i = 0; i < user_count; i++) {
+
+        /* Check inbox */
+        head = load_mail_list(users[i].username, "mailbox");
+        p = head;
+
+        while (p) {
+            if (p->email.id > max_id)
+                max_id = p->email.id;
+
+            p = p->next;
+        }
+
+        free_mail_list(head);
+
+        /* Check sent emails */
+        head = load_mail_list(users[i].username, "sent");
+        p = head;
+
+        while (p) {
+            if (p->email.id > max_id)
+                max_id = p->email.id;
+
+            p = p->next;
+        }
+
+        free_mail_list(head);
+    }
+
+    return max_id;
+}
 
 void display_email(const Email *e) {
     printf("\n----------------------------------------\n");
